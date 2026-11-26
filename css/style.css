@@ -1,0 +1,584 @@
+/* Tactile, wordless alcohol-marker coloring studio */
+:root {
+  --desk-bg: #efece6;
+  --desk-accent: #e5e0d7;
+  --pill-bg: rgba(255, 255, 255, 0.9);
+  --pill-border: rgba(24, 24, 28, 0.08);
+  --ink-dark: #1d1f27;
+  --ink-muted: #6c7080;
+  --active-color: #ff1744;
+  --active-fg: #ffffff;
+  --shadow-soft: 0 10px 30px rgba(24, 22, 18, 0.1), 0 2px 6px rgba(24, 22, 18, 0.06);
+  --shadow-sheet: 0 18px 50px rgba(26, 22, 16, 0.14), 0 3px 10px rgba(26, 22, 16, 0.08);
+  --rack-w: 100px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background: radial-gradient(circle at 50% 42%, #f7f5f0 0%, var(--desk-bg) 68%, var(--desk-accent) 100%);
+  color: var(--ink-dark);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Main full-viewport studio shell */
+.studio {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Top compact floating icon-only pill */
+.toolbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--pill-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-group,
+.size-group,
+.zoom-group,
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(24, 24, 28, 0.1);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.icon-btn svg {
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: rgba(24, 24, 28, 0.065);
+  transform: translateY(-1px) scale(1.06);
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.icon-btn.active {
+  background: var(--active-color);
+  color: var(--active-fg);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--active-color) 42%, transparent);
+}
+
+.icon-btn.active.rainbow-active {
+  background: conic-gradient(from 0deg, #ff1744, #ff8c00, #ffe600, #00d84a, #00b8ff, #8e1cff, #ff14c8, #ff1744);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(142, 28, 255, 0.38);
+}
+
+.icon-btn.active-soft {
+  background: rgba(24, 24, 28, 0.06);
+}
+
+.icon-btn.save-btn {
+  background: #1d1f27;
+  color: #ffffff;
+}
+
+.icon-btn.save-btn:hover {
+  background: #000000;
+}
+
+/* Visual brush size dots */
+.size-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease;
+}
+
+.size-btn:hover {
+  background: rgba(24, 24, 28, 0.06);
+  transform: scale(1.1);
+}
+
+.size-btn.active {
+  background: rgba(24, 24, 28, 0.1);
+}
+
+.size-dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--ink-dark);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.size-btn.active .size-dot {
+  background: var(--active-color);
+}
+
+.size-dot.s { width: 6px; height: 6px; }
+.size-dot.m { width: 11px; height: 11px; }
+.size-dot.l { width: 17px; height: 17px; }
+
+.size-group.muted {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* Inline visual clear confirmation */
+.clear-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.clear-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 23, 68, 0.1);
+  border-radius: 999px;
+  padding: 1px;
+}
+
+.confirm-yes {
+  background: #ff1744 !important;
+  color: #fff !important;
+}
+
+.confirm-no {
+  color: var(--ink-dark) !important;
+}
+
+/* Central full-bleed canvas stage */
+.stage {
+  position: absolute;
+  inset: 0;
+  padding: 66px calc(var(--rack-w) + 16px) 18px calc(var(--rack-w) + 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sheet-wrap {
+  position: relative;
+  transform-origin: 0 0;
+  will-change: transform;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+}
+
+#art-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.stage.hide-native-cursor,
+.stage.hide-native-cursor #art-canvas {
+  cursor: none;
+}
+
+.stage.pan-mode,
+.stage.pan-mode #art-canvas {
+  cursor: grab;
+}
+
+.stage.panning,
+.stage.panning #art-canvas {
+  cursor: grabbing;
+}
+
+/* Floating tilted marker pen cursor */
+.pen-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
+  transition: opacity 0.12s ease;
+}
+
+/* Left & Right vertical racks of realistic glossy alcohol markers */
+.marker-rack {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: var(--rack-w);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 64px 0 14px 0;
+  pointer-events: none;
+}
+
+.rack-left {
+  left: 0;
+  align-items: flex-start;
+}
+
+.rack-right {
+  right: 0;
+  align-items: flex-end;
+}
+
+.marker-btn {
+  position: relative;
+  pointer-events: auto;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  width: 96px;
+  height: min(49px, calc((100dvh - 112px) / 12));
+  min-height: 29px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  filter: drop-shadow(0 4px 6px rgba(18, 16, 12, 0.18));
+}
+
+.marker-btn svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rack-left .marker-btn {
+  transform: translateX(-18px);
+}
+
+.rack-left .marker-btn:hover {
+  transform: translateX(-4px) scale(1.03);
+}
+
+.rack-left .marker-btn.active {
+  transform: translateX(12px) scale(1.07);
+  filter: drop-shadow(0 8px 15px rgba(18, 16, 12, 0.28));
+  z-index: 3;
+}
+
+.rack-right .marker-btn {
+  transform: translateX(18px);
+}
+
+.rack-right .marker-btn:hover {
+  transform: translateX(4px) scale(1.03);
+}
+
+.rack-right .marker-btn.active {
+  transform: translateX(-12px) scale(1.07);
+  filter: drop-shadow(0 8px 15px rgba(18, 16, 12, 0.28));
+  z-index: 3;
+}
+
+/* Gleaming custom color wheel orb at the base of the right rack */
+.custom-color-orb {
+  pointer-events: auto;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  margin: 6px 20px 0 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ff1744, #ff8c00, #ffe600, #00d84a, #00b8ff, #8e1cff, #ff14c8, #ff1744);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 0 0 3px #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.custom-color-orb:hover {
+  transform: scale(1.14) rotate(20deg);
+}
+
+.custom-color-orb.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 3px var(--ink-dark), 0 6px 16px rgba(0, 0, 0, 0.26), inset 0 0 0 3px #ffffff;
+}
+
+.custom-color-orb input[type="color"] {
+  position: absolute;
+  inset: -8px;
+  width: 50px;
+  height: 50px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Floating reference peek card (bottom-right corner of stage) */
+.ref-card {
+  position: fixed;
+  right: calc(var(--rack-w) + 18px);
+  bottom: 18px;
+  z-index: 35;
+  width: 170px;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: var(--shadow-sheet);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.ref-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Pure visual gallery drawer overlay */
+.gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(24, 22, 18, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.18s ease;
+}
+
+.gallery-panel {
+  position: relative;
+  width: min(1040px, 95vw);
+  max-height: 86dvh;
+  background: rgba(252, 250, 246, 0.96);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+  overflow-y: auto;
+  animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gallery-close {
+  position: sticky;
+  top: 0;
+  margin-left: auto;
+  margin-bottom: 10px;
+  display: flex;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.gallery-card {
+  position: relative;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 22, 18, 0.08);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, box-shadow 0.2s ease;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gallery-card.is-mix {
+  grid-column: span 1;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(24, 22, 18, 0.14);
+}
+
+.gallery-card.active {
+  border-color: var(--active-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--active-color) 24%, transparent), 0 12px 26px rgba(24, 22, 18, 0.12);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Small visual rainbow dot badge on pages that already have saved coloring progress */
+.gallery-card .saved-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ff1744, #ffe600, #00d84a, #00b8ff, #8e1cff, #ff1744);
+  box-shadow: 0 0 0 2.5px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive mobile / portrait layout: fold marker racks into a clean scrollable bottom dock */
+@media (max-width: 780px) {
+  :root {
+    --rack-w: 0px;
+  }
+
+  .toolbar {
+    top: 8px;
+    padding: 5px 8px;
+    gap: 2px;
+  }
+
+  .icon-btn {
+    width: 33px;
+    height: 33px;
+  }
+
+  .stage {
+    padding: 58px 10px 88px 10px;
+  }
+
+  .marker-rack {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: 76px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 10px;
+    gap: 4px;
+    overflow-x: auto;
+    pointer-events: auto;
+    background: linear-gradient(to top, rgba(239, 236, 230, 0.96) 60%, transparent 100%);
+    scrollbar-width: none;
+  }
+
+  .marker-rack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rack-right {
+    display: none;
+  }
+
+  .marker-rack.mobile-merged .marker-btn {
+    width: 38px;
+    height: 72px;
+    flex-shrink: 0;
+    transform: translateY(16px) !important;
+  }
+
+  .marker-rack.mobile-merged .marker-btn.active {
+    transform: translateY(-2px) scale(1.06) !important;
+  }
+
+  .custom-color-orb {
+    flex-shrink: 0;
+    margin: 0 8px 14px 4px;
+  }
+
+  .ref-card {
+    right: 12px;
+    bottom: 86px;
+    width: 112px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 10px;
+  }
+}

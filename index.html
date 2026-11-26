@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Critters Color Studio</title>
+  <meta name="description" content="Streamlined alcohol-marker coloring studio featuring Poppy Playtime MIX pages and Smiling & Nightmare Critters." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF1744'/%3E%3Cstop offset='0.33' stop-color='%23FFE600'/%3E%3Cstop offset='0.66' stop-color='%2300D84A'/%3E%3Cstop offset='1' stop-color='%238E1CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M42 16l6 6-22 22-8 2 2-8z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="studio" id="studio">
+    <!-- Minimalist icon-only floating top pill toolbar (zero visible words) -->
+    <header class="toolbar" id="toolbar">
+      <!-- Page gallery picker -->
+      <button class="icon-btn gallery-btn" id="btn-gallery" aria-label="Pages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.6"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.6"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.6"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.6"/>
+        </svg>
+      </button>
+
+      <span class="sep" aria-hidden="true"></span>
+
+      <!-- Coloring tools -->
+      <div class="tool-group" role="radiogroup" aria-label="Tools">
+        <!-- Smart Stay-In-Lines Marker -->
+        <button class="icon-btn tool-btn active" data-tool="smart-marker" id="tool-smart-marker" aria-label="Smart Marker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15.5 3.5l5 5-10.5 10.5-6 1.5 1.5-6z"/>
+            <path d="M12.5 6.5l5 5"/>
+            <path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+
+        <!-- Bloom Fill Bucket -->
+        <button class="icon-btn tool-btn" data-tool="bucket" id="tool-bucket" aria-label="Fill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/>
+            <path d="M5 2l5 5"/>
+            <path d="M2 13h15"/>
+            <path d="M20.5 16.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5c0-1.6 2.5-4.3 2.5-4.3s2.5 2.7 2.5 4.3z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+
+        <!-- Glitter Shimmer Marker -->
+        <button class="icon-btn tool-btn" data-tool="glitter" id="tool-glitter" aria-label="Glitter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/>
+            <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor" stroke="none"/>
+            <path d="M5 3.5l.6 1.5L7 5.6l-1.4.6L5 7.6l-.6-1.4L3 5.6l1.4-.6z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+
+        <!-- Freehand Marker -->
+        <button class="icon-btn tool-btn" data-tool="freehand" id="tool-freehand" aria-label="Freehand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L11 17l-4.5 1.2L7.7 13.7z"/>
+            <path d="M3 20c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0"/>
+          </svg>
+        </button>
+
+        <!-- Eraser -->
+        <button class="icon-btn tool-btn" data-tool="eraser" id="tool-eraser" aria-label="Eraser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 20H7L3 16a2 2 0 0 1 0-2.8l9.6-9.6a2 2 0 0 1 2.8 0l5.6 5.6a2 2 0 0 1 0 2.8L13 20"/>
+            <path d="M8.5 7.5l8 8"/>
+          </svg>
+        </button>
+
+        <!-- Hand Pan -->
+        <button class="icon-btn tool-btn" data-tool="pan" id="tool-pan" aria-label="Pan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a1.5 1.5 0 0 0-3 0v4"/>
+            <path d="M15 10V4.5a1.5 1.5 0 0 0-3 0V10"/>
+            <path d="M12 10V5.5a1.5 1.5 0 0 0-3 0V12"/>
+            <path d="M9 12v-1.5a1.5 1.5 0 0 0-3 0V15a6 6 0 0 0 12 0v-4a1.5 1.5 0 0 0-3 0"/>
+          </svg>
+        </button>
+      </div>
+
+      <span class="sep" aria-hidden="true"></span>
+
+      <!-- Brush size visual dots -->
+      <div class="size-group" id="size-group" role="radiogroup" aria-label="Size">
+        <button class="size-btn" data-size="14" aria-label="Small">
+          <span class="size-dot s"></span>
+        </button>
+        <button class="size-btn active" data-size="28" aria-label="Medium">
+          <span class="size-dot m"></span>
+        </button>
+        <button class="size-btn" data-size="48" aria-label="Large">
+          <span class="size-dot l"></span>
+        </button>
+      </div>
+
+      <span class="sep" aria-hidden="true"></span>
+
+      <!-- Zoom controls -->
+      <div class="zoom-group">
+        <button class="icon-btn" id="btn-zoom-out" aria-label="Zoom Out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+            <path d="M8 11h6"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-zoom-fit" aria-label="Fit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9V5a1 1 0 0 1 1-1h4"/>
+            <path d="M20 9V5a1 1 0 0 0-1-1h-4"/>
+            <path d="M4 15v4a1 1 0 0 0 1 1h4"/>
+            <path d="M20 15v4a1 1 0 0 1-1 1h-4"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-zoom-in" aria-label="Zoom In">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+            <path d="M11 8v6M8 11h6"/>
+          </svg>
+        </button>
+      </div>
+
+      <span class="sep" aria-hidden="true"></span>
+
+      <!-- History & Utility actions -->
+      <div class="action-group">
+        <button class="icon-btn" id="btn-undo" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5"/>
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-redo" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14l5-5-5-5"/>
+            <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn hidden" id="btn-ref" aria-label="Reference">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn active-soft" id="btn-sound" aria-label="Sound">
+          <svg class="ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a9.5 9.5 0 0 1 0 14"/>
+          </svg>
+          <svg class="ico-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+
+        <!-- Inline visual-only clear confirmation -->
+        <div class="clear-wrap" id="clear-wrap">
+          <button class="icon-btn" id="btn-clear" aria-label="Clear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+          <div class="clear-confirm hidden" id="clear-confirm">
+            <button class="icon-btn confirm-yes" id="btn-clear-yes" aria-label="Confirm Clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </button>
+            <button class="icon-btn confirm-no" id="btn-clear-no" aria-label="Cancel Clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="icon-btn save-btn" id="btn-save" aria-label="Save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Left glossy alcohol marker pen rack -->
+    <aside class="marker-rack rack-left" id="rack-left" aria-label="Colors"></aside>
+
+    <!-- Central artboard viewport (pan & zoom) -->
+    <section class="stage" id="stage">
+      <div class="sheet-wrap" id="sheet-wrap">
+        <canvas id="art-canvas"></canvas>
+      </div>
+
+      <!-- Optional floating colored reference preview card -->
+      <div class="ref-card hidden" id="ref-card">
+        <img id="ref-img" alt="" />
+      </div>
+
+      <!-- Live animated marker pen cursor -->
+      <div class="pen-cursor hidden" id="pen-cursor" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54">
+          <defs>
+            <linearGradient id="penBarrelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(2, 2)">
+            <!-- Felt nib tip sits right at (2, 58) -> anchored precisely to pointer! -->
+            <path id="cursor-nib" d="M2 58 L9 44 L18 53 Z" fill="#FF1744" stroke="rgba(24,24,30,0.42)" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M9 44 L18 53 L23 48 L14 39 Z" fill="#F3F4F6" stroke="rgba(24,24,30,0.28)" stroke-width="1.1"/>
+            <path id="cursor-body" d="M14 39 L44 9 C47 6 52 6 55 9 C58 12 58 17 55 20 L25 50 Z" fill="#FF1744" stroke="rgba(24,24,30,0.34)" stroke-width="1.2"/>
+            <path d="M14 39 L44 9 C47 6 52 6 55 9 C58 12 58 17 55 20 L25 50 Z" fill="url(#penBarrelGrad)"/>
+            <path d="M19 37 L46 10" stroke="rgba(255,255,255,0.65)" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Right glossy alcohol marker pen rack + custom color orb -->
+    <aside class="marker-rack rack-right" id="rack-right" aria-label="More Colors"></aside>
+
+    <!-- Pure visual gallery drawer overlay (zero words) -->
+    <div class="gallery-overlay hidden" id="gallery-overlay" role="dialog" aria-modal="true" aria-label="Pages">
+      <div class="gallery-panel" id="gallery-panel">
+        <button class="icon-btn gallery-close" id="btn-gallery-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
