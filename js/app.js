@@ -281,18 +281,24 @@ btnSound.addEventListener('click', () => {
   if (on) sound.playPop(1.2);
 });
 
-btnClear.addEventListener('click', () => {
-  btnClear.classList.add('hidden');
+function openDeleteConfirm() {
+  hidePenCursor();
   clearConfirm.classList.remove('hidden');
+  btnClearNo.focus();
   sound.playPop(0.75);
-});
-btnClearNo.addEventListener('click', () => {
+}
+
+function closeDeleteConfirm() {
   clearConfirm.classList.add('hidden');
-  btnClear.classList.remove('hidden');
+}
+
+btnClear.addEventListener('click', openDeleteConfirm);
+btnClearNo.addEventListener('click', closeDeleteConfirm);
+clearConfirm.addEventListener('click', (e) => {
+  if (e.target === clearConfirm) closeDeleteConfirm();
 });
 btnClearYes.addEventListener('click', async () => {
-  clearConfirm.classList.add('hidden');
-  btnClear.classList.remove('hidden');
+  closeDeleteConfirm();
   await engine.clearPage();
   sound.playPop(0.65);
 });
@@ -415,12 +421,6 @@ stage.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.ref-card')) return;
   activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
   try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-
-  // Cancel any open clear confirmation
-  if (!clearConfirm.classList.contains('hidden')) {
-    clearConfirm.classList.add('hidden');
-    btnClear.classList.remove('hidden');
-  }
 
   // Two-finger pinch/pan gesture
   if (activePointers.size === 2) {
@@ -548,8 +548,9 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     engine.redo();
   }
-  if (e.key === 'Escape' && !galleryOverlay.classList.contains('hidden')) {
-    closeGallery();
+  if (e.key === 'Escape') {
+    if (!clearConfirm.classList.contains('hidden')) closeDeleteConfirm();
+    if (!galleryOverlay.classList.contains('hidden')) closeGallery();
   }
   if (e.key === '=' || e.key === '+') {
     const r = stage.getBoundingClientRect();

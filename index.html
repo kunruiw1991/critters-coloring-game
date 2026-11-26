@@ -161,31 +161,6 @@
           </svg>
         </button>
 
-        <!-- Inline visual-only clear confirmation -->
-        <div class="clear-wrap" id="clear-wrap">
-          <button class="icon-btn" id="btn-clear" aria-label="Clear">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="3 6 5 6 21 6"/>
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-              <path d="M10 11v6M14 11v6"/>
-              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-            </svg>
-          </button>
-          <div class="clear-confirm hidden" id="clear-confirm">
-            <button class="icon-btn confirm-yes" id="btn-clear-yes" aria-label="Confirm Clear">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-            </button>
-            <button class="icon-btn confirm-no" id="btn-clear-no" aria-label="Cancel Clear">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"/>
-                <line x1="6" y1="6" x2="18" y2="18"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
         <button class="icon-btn save-btn" id="btn-save" aria-label="Save">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -234,6 +209,34 @@
 
     <!-- Right glossy alcohol marker pen rack + custom color orb -->
     <aside class="marker-rack rack-right" id="rack-right" aria-label="More Colors"></aside>
+
+    <!-- Isolated wary delete button tucked away in bottom-left corner, far from Save -->
+    <button class="icon-btn delete-corner-btn" id="btn-clear" aria-label="Delete">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </button>
+
+    <!-- Delete confirmation pop-out dialog -->
+    <div class="confirm-overlay hidden" id="clear-confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-dialog-msg">
+      <div class="confirm-modal">
+        <p class="confirm-msg" id="delete-dialog-msg">Do you really want to delete 🗑️ this?</p>
+        <div class="confirm-actions">
+          <button class="confirm-btn confirm-cancel" id="btn-clear-no" aria-label="Cancel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <button class="confirm-btn confirm-delete" id="btn-clear-yes" aria-label="Delete">
+            <span aria-hidden="true">🗑️</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Pure visual gallery drawer overlay (zero words) -->
     <div class="gallery-overlay hidden" id="gallery-overlay" role="dialog" aria-modal="true" aria-label="Pages">

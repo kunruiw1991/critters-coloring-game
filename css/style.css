@@ -190,28 +190,117 @@ html, body {
   pointer-events: none;
 }
 
-/* Inline visual clear confirmation */
-.clear-wrap {
-  display: inline-flex;
-  align-items: center;
+/* Isolated wary delete button tucked away in bottom-left corner, far from Save */
+.delete-corner-btn {
+  position: fixed;
+  left: calc(var(--rack-w) + 16px);
+  bottom: 16px;
+  z-index: 35;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(24, 24, 28, 0.08);
+  color: var(--ink-muted);
+  opacity: 0.56;
+  box-shadow: 0 4px 14px rgba(24, 22, 18, 0.08);
 }
 
-.clear-confirm {
-  display: inline-flex;
+.delete-corner-btn:hover {
+  opacity: 1;
+  background: rgba(255, 23, 68, 0.12) !important;
+  border-color: rgba(255, 23, 68, 0.3);
+  color: #d5002b;
+}
+
+/* Delete confirmation pop-out modal */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(24, 22, 18, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
   align-items: center;
-  gap: 2px;
-  background: rgba(255, 23, 68, 0.1);
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.16s ease;
+}
+
+.confirm-modal {
+  width: min(410px, 92vw);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(24, 24, 28, 0.08);
+  border-radius: 24px;
+  padding: 24px 24px 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  text-align: center;
+  animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.confirm-msg {
+  margin: 0 0 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-dark);
+}
+
+.confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.confirm-btn {
+  width: 58px;
+  height: 52px;
+  border: none;
   border-radius: 999px;
-  padding: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 22px;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.confirm-yes {
-  background: #ff1744 !important;
-  color: #fff !important;
+.confirm-btn svg {
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
 }
 
-.confirm-no {
-  color: var(--ink-dark) !important;
+.confirm-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.confirm-btn:active {
+  transform: scale(0.94);
+}
+
+.confirm-cancel {
+  background: rgba(24, 24, 28, 0.08);
+  color: var(--ink-dark);
+}
+
+.confirm-cancel:hover {
+  background: rgba(24, 24, 28, 0.14);
+}
+
+.confirm-delete {
+  background: #ff1744;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(255, 23, 68, 0.36);
+}
+
+.confirm-delete:hover {
+  background: #d5002b;
+  box-shadow: 0 8px 22px rgba(213, 0, 43, 0.44);
 }
 
 /* Central full-bleed canvas stage */
@@ -569,6 +658,11 @@ html, body {
   .custom-color-orb {
     flex-shrink: 0;
     margin: 0 8px 14px 4px;
+  }
+
+  .delete-corner-btn {
+    left: 12px;
+    bottom: 86px;
   }
 
   .ref-card {
