@@ -1,4 +1,4 @@
-// Curated coloring pages merging Poppy Playtime MIX energy with authentic Smiling & Nightmare Critters assets
+// Curated 27 coloring pages merging Poppy Playtime MIX energy with complete Smiling, Nightmare & Custom Critters assets
 export const PAGES = [
   {
     "id": "poppy_critters_mix",
@@ -8,6 +8,15 @@ export const PAGES = [
     "src": "assets/pages/poppy_critters_mix.png",
     "thumb": "assets/thumbs/poppy_critters_mix.webp",
     "ref": "assets/refs/poppy_critters_mix.webp"
+  },
+  {
+    "id": "poppy_bosses_mix",
+    "kind": "mix",
+    "width": 1600,
+    "height": 900,
+    "src": "assets/pages/poppy_bosses_mix.png",
+    "thumb": "assets/thumbs/poppy_bosses_mix.webp",
+    "ref": "assets/refs/poppy_bosses_mix.webp"
   },
   {
     "id": "nightmare_critters_mix",
@@ -46,6 +55,24 @@ export const PAGES = [
     "ref": "assets/refs/custom_trio_picnic.webp"
   },
   {
+    "id": "catnap_bigger_bodies",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/catnap_bigger_bodies.png",
+    "thumb": "assets/thumbs/catnap_bigger_bodies.webp",
+    "ref": "assets/refs/catnap_bigger_bodies.webp"
+  },
+  {
+    "id": "custom_critters_trio",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/custom_critters_trio.png",
+    "thumb": "assets/thumbs/custom_critters_trio.webp",
+    "ref": "assets/refs/custom_critters_trio.webp"
+  },
+  {
     "id": "huggy_mommy_bron",
     "kind": "solo",
     "width": 1024,
@@ -53,6 +80,24 @@ export const PAGES = [
     "src": "assets/pages/huggy_mommy_bron.png",
     "thumb": "assets/thumbs/huggy_mommy_bron.webp",
     "ref": "assets/refs/huggy_mommy_bron.webp"
+  },
+  {
+    "id": "huggy_wuggy",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/huggy_wuggy.png",
+    "thumb": "assets/thumbs/huggy_wuggy.webp",
+    "ref": "assets/refs/huggy_wuggy.webp"
+  },
+  {
+    "id": "bron_dino",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/bron_dino.png",
+    "thumb": "assets/thumbs/bron_dino.webp",
+    "ref": "assets/refs/bron_dino.webp"
   },
   {
     "id": "baba_chops",
@@ -71,6 +116,60 @@ export const PAGES = [
     "src": "assets/pages/simon_smoke.png",
     "thumb": "assets/thumbs/simon_smoke.webp",
     "ref": "assets/refs/simon_smoke.webp"
+  },
+  {
+    "id": "rabie_baby",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/rabie_baby.png",
+    "thumb": "assets/thumbs/rabie_baby.webp",
+    "ref": "assets/refs/rabie_baby.webp"
+  },
+  {
+    "id": "allister_gator",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/allister_gator.png",
+    "thumb": "assets/thumbs/allister_gator.webp",
+    "ref": "assets/refs/allister_gator.webp"
+  },
+  {
+    "id": "maggie_mako",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/maggie_mako.png",
+    "thumb": "assets/thumbs/maggie_mako.webp",
+    "ref": "assets/refs/maggie_mako.webp"
+  },
+  {
+    "id": "icky_licky",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/icky_licky.png",
+    "thumb": "assets/thumbs/icky_licky.webp",
+    "ref": "assets/refs/icky_licky.webp"
+  },
+  {
+    "id": "poe",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/poe.png",
+    "thumb": "assets/thumbs/poe.webp",
+    "ref": "assets/refs/poe.webp"
+  },
+  {
+    "id": "touille",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/touille.png",
+    "thumb": "assets/thumbs/touille.webp",
+    "ref": "assets/refs/touille.webp"
   },
   {
     "id": "catnap",

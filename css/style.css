@@ -139,12 +139,27 @@ html, body {
 }
 
 .icon-btn.save-btn {
-  background: #1d1f27;
+  width: 48px;
+  background: linear-gradient(180deg, #1ae066 0%, #05b44c 100%);
   color: #ffffff;
+  border: 1px solid rgba(0, 118, 46, 0.24);
+  box-shadow: 0 4px 14px rgba(5, 180, 76, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.icon-btn.save-btn svg {
+  width: 21px;
+  height: 21px;
 }
 
 .icon-btn.save-btn:hover {
-  background: #000000;
+  background: linear-gradient(180deg, #22ec70 0%, #06c453 100%);
+  box-shadow: 0 6px 18px rgba(5, 180, 76, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  transform: translateY(-1.5px) scale(1.07);
+}
+
+.icon-btn.save-btn.saved-flash {
+  background: linear-gradient(180deg, #00e676 0%, #00c853 100%);
+  transform: scale(1.1);
 }
 
 /* Visual brush size dots */
@@ -284,12 +299,14 @@ html, body {
 }
 
 .confirm-cancel {
-  background: rgba(24, 24, 28, 0.08);
-  color: var(--ink-dark);
+  background: linear-gradient(180deg, #1ae066 0%, #05b44c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(5, 180, 76, 0.34);
 }
 
 .confirm-cancel:hover {
-  background: rgba(24, 24, 28, 0.14);
+  background: linear-gradient(180deg, #22ec70 0%, #06c453 100%);
+  box-shadow: 0 8px 20px rgba(5, 180, 76, 0.45);
 }
 
 .confirm-delete {
@@ -612,6 +629,14 @@ html, body {
   .icon-btn {
     width: 33px;
     height: 33px;
+  }
+
+  .icon-btn.save-btn {
+    position: sticky;
+    right: 0;
+    z-index: 4;
+    width: 44px;
+    box-shadow: -8px 0 12px rgba(255, 255, 255, 0.92), 0 4px 12px rgba(5, 180, 76, 0.42);
   }
 
   .stage {

@@ -303,8 +303,24 @@ btnClearYes.addEventListener('click', async () => {
   sound.playPop(0.65);
 });
 
+let saveFlashTimer = null;
 btnSave.addEventListener('click', () => {
   engine.exportPNG();
+  const icoSave = btnSave.querySelector('.ico-save');
+  const icoSaved = btnSave.querySelector('.ico-saved');
+  btnSave.classList.add('saved-flash');
+  if (icoSave && icoSaved) {
+    icoSave.classList.add('hidden');
+    icoSaved.classList.remove('hidden');
+  }
+  clearTimeout(saveFlashTimer);
+  saveFlashTimer = setTimeout(() => {
+    btnSave.classList.remove('saved-flash');
+    if (icoSave && icoSaved) {
+      icoSaved.classList.add('hidden');
+      icoSave.classList.remove('hidden');
+    }
+  }, 1150);
 });
 
 btnRef.addEventListener('click', () => {
