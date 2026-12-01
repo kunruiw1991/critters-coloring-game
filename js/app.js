@@ -684,7 +684,9 @@ async function init() {
   renderMarkerRacks();
   buildGallery();
   setTool('smart-marker', false);
-  await openPage(PAGES[0]);
+  const reqId = new URLSearchParams(window.location.search).get('page');
+  const startPage = (reqId && PAGES.find((p) => p.id === reqId)) || PAGES[0];
+  await openPage(startPage);
 }
 
 init();

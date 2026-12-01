@@ -1,4 +1,4 @@
-// Curated 27 coloring pages merging Poppy Playtime MIX energy with complete Smiling, Nightmare & Custom Critters assets
+// Curated 29 coloring pages
 export const PAGES = [
   {
     "id": "poppy_critters_mix",
@@ -8,6 +8,24 @@ export const PAGES = [
     "src": "assets/pages/poppy_critters_mix.png",
     "thumb": "assets/thumbs/poppy_critters_mix.webp",
     "ref": "assets/refs/poppy_critters_mix.webp"
+  },
+  {
+    "id": "psyduck_paranoid_hoodie",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/psyduck_paranoid_hoodie.png",
+    "thumb": "assets/thumbs/psyduck_paranoid_hoodie.webp",
+    "ref": null
+  },
+  {
+    "id": "psyduck_paranoid_simple",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/psyduck_paranoid_simple.png",
+    "thumb": "assets/thumbs/psyduck_paranoid_simple.webp",
+    "ref": null
   },
   {
     "id": "poppy_bosses_mix",
