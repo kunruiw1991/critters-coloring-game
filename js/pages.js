@@ -1,4 +1,4 @@
-// Curated 29 coloring pages
+// Curated 31 coloring pages
 export const PAGES = [
   {
     "id": "poppy_critters_mix",
@@ -8,6 +8,24 @@ export const PAGES = [
     "src": "assets/pages/poppy_critters_mix.png",
     "thumb": "assets/thumbs/poppy_critters_mix.webp",
     "ref": "assets/refs/poppy_critters_mix.webp"
+  },
+  {
+    "id": "pikachu_girl_beach",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/pikachu_girl_beach.png",
+    "thumb": "assets/thumbs/pikachu_girl_beach.webp",
+    "ref": null
+  },
+  {
+    "id": "pikachu_girl_chibi",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/pikachu_girl_chibi.png",
+    "thumb": "assets/thumbs/pikachu_girl_chibi.webp",
+    "ref": null
   },
   {
     "id": "psyduck_paranoid_hoodie",
