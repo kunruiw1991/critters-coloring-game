@@ -1,4 +1,4 @@
-// Curated 31 coloring pages
+// Curated 33 coloring pages
 export const PAGES = [
   {
     "id": "poppy_critters_mix",
@@ -8,6 +8,24 @@ export const PAGES = [
     "src": "assets/pages/poppy_critters_mix.png",
     "thumb": "assets/thumbs/poppy_critters_mix.webp",
     "ref": "assets/refs/poppy_critters_mix.webp"
+  },
+  {
+    "id": "dad_thick_eyebrows_car",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/dad_thick_eyebrows_car.png",
+    "thumb": "assets/thumbs/dad_thick_eyebrows_car.webp",
+    "ref": null
+  },
+  {
+    "id": "dad_giant_eyebrows_wings",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/dad_giant_eyebrows_wings.png",
+    "thumb": "assets/thumbs/dad_giant_eyebrows_wings.webp",
+    "ref": null
   },
   {
     "id": "pikachu_girl_beach",
