@@ -1,4 +1,4 @@
-// Curated 33 coloring pages
+// Curated 34 coloring pages
 export const PAGES = [
   {
     "id": "poppy_critters_mix",
@@ -8,6 +8,15 @@ export const PAGES = [
     "src": "assets/pages/poppy_critters_mix.png",
     "thumb": "assets/thumbs/poppy_critters_mix.webp",
     "ref": "assets/refs/poppy_critters_mix.webp"
+  },
+  {
+    "id": "chuyu_cat_rainbow_tree",
+    "kind": "solo",
+    "width": 1024,
+    "height": 1024,
+    "src": "assets/pages/chuyu_cat_rainbow_tree.png",
+    "thumb": "assets/thumbs/chuyu_cat_rainbow_tree.webp",
+    "ref": "assets/refs/chuyu_cat_rainbow_tree.webp"
   },
   {
     "id": "dad_thick_eyebrows_car",
